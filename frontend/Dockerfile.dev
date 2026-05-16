@@ -1,0 +1,20 @@
+ARG USER_ID=1000
+ARG GROUP_ID=1000
+
+FROM node:22-slim
+
+ARG USER_ID
+ARG GROUP_ID
+
+RUN groupmod --gid ${GROUP_ID} node && \
+    usermod --uid ${USER_ID} node
+
+WORKDIR /app
+RUN chown node:node /app
+
+USER node
+
+COPY --chown=node:node package*.json ./
+RUN npm install
+
+EXPOSE 5173

@@ -1,0 +1,35 @@
+ARG USER_ID=1000
+ARG GROUP_ID=1000
+
+FROM ruby:3.4.5-slim
+
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y \
+      build-essential \
+      libpq-dev \
+      libyaml-dev \
+      git \
+    && rm -rf /var/lib/apt/lists /var/cache/apt/archives
+
+ARG USER_ID
+ARG GROUP_ID
+
+RUN groupadd --gid ${GROUP_ID} app && \
+    useradd --uid ${USER_ID} --gid ${GROUP_ID} --create-home --shell /bin/bash app
+
+# Create the bundle directory owned by app before the named volume mounts over it.
+# Docker copies this ownership into a new named volume on first creation.
+RUN mkdir /bundle && chown app:app /bundle
+
+ENV BUNDLE_PATH=/bundle
+
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+WORKDIR /app
+RUN chown app:app /app
+
+USER app
+
+ENTRYPOINT ["docker-entrypoint.sh"]
+EXPOSE 3000
