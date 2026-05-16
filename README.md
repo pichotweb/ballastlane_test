@@ -222,7 +222,7 @@ After running `rails db:seed`:
 bundle exec rspec
 
 #If running in the container
-docker exec ballastlane_test-backend-1 bundle exec rspec
+docker compose exec backend bundle exec rspec
 
 # Run by layer
 bundle exec rspec spec/models
