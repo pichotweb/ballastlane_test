@@ -8,7 +8,7 @@ gem "puma", ">= 5.0"
 gem "bcrypt", "~> 3.1.7"
 gem "jwt", "~> 2.8"
 gem "pundit", "~> 2.4"
-gem "rack-cors", "~> 2.0"
+gem "rack-cors", "~> 3.0"
 gem "acts_as_paranoid", "~> 0.10"
 gem "bootsnap", require: false
 gem "tzinfo-data", platforms: %i[windows jruby]
